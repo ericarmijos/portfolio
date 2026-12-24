@@ -2,196 +2,160 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Personal portfolio of Eric Armijos Calle, a Computer Science student at Muhlenberg College.">
-    <meta name="author" content="Eric Armijos Calle">
-    <title>Eric Armijos Calle | Portfolio</title>
-
-    <!-- External stylesheet, shared by all 3 pages -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Eric Armijos, software engineer</title>
+    <meta name="description" content="Eric Armijos builds backend systems and machine learning tools. Computer science at Muhlenberg College, class of 2027.">
+    <meta name="theme-color" content="#1746c8">
+    <meta property="og:title" content="Eric Armijos">
+    <meta property="og:description" content="Backend systems, machine learning, and tools that read what people skip.">
+    <meta property="og:image" content="https://ericarmijos.github.io/portfolio/assets/share.png">
+    <meta property="og:url" content="https://ericarmijos.github.io/portfolio/">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="assets/icon.svg">
+    <link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css">
-    <script src="main.js" defer></script>
 </head>
 <body>
+    <a class="skip" href="#work">Skip to my work</a>
+    <canvas id="field" aria-hidden="true"></canvas>
 
-    <header class="site-header">
-        <!-- Using Flexbox to space the logo and nav links apart (see .navbar in style.css) -->
-        <nav class="navbar">
-            <a href="index.html" class="logo">Eric Armijos Calle</a>
-
-            <!-- Hamburger button only appears on small screens; main.js toggles the menu -->
-            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </button>
-
-            <ul class="nav-links" id="nav-links">
-                <li><a href="index.html" class="active">Home</a></li>
-                <li><a href="index.html#about">About</a></li>
-                <li><a href="index.html#education">Education</a></li>
-                <li><a href="index.html#skills">Skills</a></li>
-                <li><a href="projects.html">Projects</a></li>
-                <li><a href="contact.html">Contact</a></li>
-            </ul>
+    <header>
+        <a class="mark" href="#top">Eric Armijos</a>
+        <nav aria-label="Main">
+            <a href="#work">Work</a>
+            <a href="#experience">Experience</a>
+            <a href="#soccer">Soccer</a>
+            <a href="#contact">Contact</a>
         </nav>
+        <a class="resume" href="assets/resume.pdf">Resume</a>
     </header>
 
-    <section class="hero">
-        <div class="hero-content">
-            <img src="assets/headshot.jpg" alt="Portrait of Eric Armijos Calle" class="hero-photo">
-            <h1>Hi, I'm Eric Armijos Calle</h1>
-            <p class="tagline">Computer Science Student @ Muhlenberg College</p>
-            <p class="hero-text">
-                Student developer, athlete, and builder of practical
-                tools. I like turning everyday problems into working software.
-            </p>
-            <div class="hero-buttons">
-                <a href="projects.html" class="btn btn-primary">View My Projects</a>
-                <a href="contact.html" class="btn btn-secondary">Get In Touch</a>
-            </div>
-        </div>
-    </section>
-
     <main>
-        <section class="section" id="about">
-            <h2>About Me</h2>
-            <p>
-                I'm a Computer Science major at Muhlenberg College (Class of 2027) with a background
-                that mixes software, hands-on construction work, and Division III athletics. I'm
-                currently working through coursework in Web Software Development, and I'm especially interested in
-                full-stack development &mdash; building apps where the front end, back end, and
-                database all fit together cleanly.
-            </p>
-            <p>
-                Outside the classroom, I play varsity men's soccer, which means learning to manage
-                20+ hours a week of training and travel alongside a full course load. That balance
-                has taught me a lot about time management and working efficiently under a deadline
-                &mdash; skills that carry directly into how I approach a project like this one. I'm
-                also fluent in English and Spanish.
-            </p>
-        </section>
-
-        <section class="section" id="education">
-            <h2>Education</h2>
-
-            <div class="education-item">
-                <div class="education-text">
-                    <h3>Muhlenberg College <span class="edu-date">2024 &ndash; Present</span></h3>
-                    <p class="edu-subtitle">B.S. in Computer Science &mdash; Expected May 2027</p>
-                    <ul>
-                        <li>Dean's List | Varsity Men's Soccer Team</li>
-                        <li>Coursework: Data Structures &amp; Algorithms, Software Engineering, Discrete Mathematics, Statistical Analysis</li>
-                        <li>Current: Operating Systems, Machine Learning, Web Software Development</li>
-                    </ul>
-                </div>
-                <!-- Real image with descriptive alt text, not just decoration -->
-                <img
-                    src="https://lvaic.org/wp-content/uploads/2016/08/logo-muhlenberg.png"
-                    alt="Muhlenberg College logo"
-                    class="education-logo"
-                    width="140"
-                >
-            </div>
-
-            <div class="education-item">
-                <div class="education-text">
-                    <h3>University of Massachusetts Lowell <span class="edu-date">2023 &ndash; 2024</span></h3>
-                    <p class="edu-subtitle">Dean's List (both semesters) &middot; Varsity Men's Soccer</p>
-                </div>
+        <section id="top" class="scene" data-shape="portrait" data-color="#1746c8">
+            <div class="text">
+                <h1><span>Eric</span> <span>Armijos</span></h1>
+                <p class="lead">I build backend systems and machine learning tools. Right now that means RiskWatch, a map of the risks big companies write about and almost nobody reads.</p>
+                <p class="acts"><a class="btn" href="#work">See my work</a><a class="btn line" href="https://github.com/ericarmijos">GitHub</a><a class="btn line" href="https://linkedin.com/in/ericarmijos">LinkedIn</a></p>
+                <p class="now">Computer science, Muhlenberg College, class of 2027</p>
             </div>
         </section>
 
-        <section class="section" id="skills">
-            <h2>Skills &amp; Interests</h2>
-            <!-- Flexbox with flex-wrap so the cards reflow instead of overflowing on small screens -->
-            <div class="skills-grid">
-                <div class="skill-card">
-                    <h3>Programming</h3>
-                    <ul>
-                        <li>Python</li>
-                        <li>Dart</li>
-                    </ul>
+        <section id="work" class="scene" data-shape="risks" data-color="#0f1747">
+            <div class="text">
+                <h2>RiskWatch</h2>
+                <p class="lead">What are America's biggest companies afraid of? They have to say so every year, in reports few people finish.</p>
+                <p>RiskWatch places every one of those risks on a map by meaning and shows what each company quietly changed. The language model runs in your browser.</p>
+                <ul>
+                    <li>4,309 risks from 42 S&amp;P 500 companies, sorted into 22 topics</li>
+                    <li>Search in plain English. It matches meaning, not keywords</li>
+                    <li>I led the team of three behind the first version and wrote about 60% of its code</li>
+                </ul>
+                <p class="acts"><a class="btn" href="https://ericarmijos.github.io/RiskWatch/">Open the live map</a><a class="btn line" href="https://github.com/ericarmijos/RiskWatch">Code</a></p>
+                <p class="tools">Python, JavaScript, Node.js, Express, SQLite, ONNX, WebGL. First version with Charley Madlock and Cody Whalen.</p>
+            </div>
+            <p class="key">Every dot is a real risk, colored by topic.</p>
+        </section>
+
+        <section id="forecast" class="scene" data-shape="factory" data-color="#a62c14">
+            <div class="text">
+                <h2>Factory forecast</h2>
+                <p class="lead">Can a model tell a factory manager which teams will fall behind tomorrow? Yes, but not well enough to trust.</p>
+                <p>Four of us built a productivity model on a public data set of 1,197 daily records. It beat a simple guess easily. Then we tested it the hard way, only on weeks it had never seen.</p>
+                <ul>
+                    <li>Cut average error 27% against a simple baseline</li>
+                    <li>Error rose from 9.6 to 11.6 points on later weeks</li>
+                    <li>It beat the factory's own targets by only 0.4 points, so we recommended keeping the targets</li>
+                </ul>
+                <p class="tools">Python, pandas, scikit-learn. I chose the research questions.</p>
+            </div>
+            <p class="key">Every dot is one team on one day. Above the line, the team beat its target.</p>
+        </section>
+
+        <section id="carlog" class="scene" data-shape="phones" data-color="#07605c">
+            <div class="text">
+                <h2>CarLog</h2>
+                <p class="lead">What does your car really cost you per mile?</p>
+                <p>A full-stack app that tracks repairs, fuel and trips, looks up a car by its VIN, and does the math. I was the primary developer on a team of two: the data model, the API, and the connection between the app and the server.</p>
+                <ul>
+                    <li>17 screens, 9 database tables, 85 API routes</li>
+                    <li>VIN lookup through the federal NHTSA database</li>
+                    <li>Cost per mile and fuel economy from logged records</li>
+                </ul>
+                <p class="acts"><a class="btn" href="https://github.com/ericarmijos/CarLog">Code</a></p>
+                <p class="tools">Flutter, Dart, Python, Flask, SQLite.</p>
+            </div>
+            <p class="key">One outline for each of the app's 17 screens.</p>
+        </section>
+
+        <section id="nachos" class="scene" data-shape="threads" data-color="#471057">
+            <div class="text">
+                <h2>Inside an operating system</h2>
+                <p class="lead">How does one processor run many programs at once? I built the parts that make it work.</p>
+                <p>NachOS is a small operating system for learning how real ones work. I added the pieces that decide who runs next and let programs start, wait for, and end each other.</p>
+                <ul>
+                    <li>Priority scheduler and round-robin time slicing</li>
+                    <li>Separate processes, with the Exec, Join and Exit system calls</li>
+                </ul>
+                <p class="tools">C++, Linux. The code stays private because the base system belongs to the course.</p>
+            </div>
+            <p class="key">Five programs taking turns on one processor, one color each.</p>
+        </section>
+
+        <section id="experience" class="page">
+            <div class="grid">
+                <h2>More projects</h2>
+                <div class="rows">
+                    <article><h3><a href="https://github.com/ericarmijos/soccer-roster-api">Soccer Roster API</a></h3><p>A REST API that checks every request before it reaches the database and blocks SQL injection through the sort field. Node.js, Express, SQLite.</p></article>
+                    <article><h3>Violeta vs. the Twisted Tower</h3><p>A 2,500-line role-playing game with battles, enemy types and minigames. I led a team of two and wrote most of it. Python, pygame.</p></article>
                 </div>
-                <div class="skill-card">
-                    <h3>Tools &amp; Technologies</h3>
-                    <ul>
-                        <li>Git / GitHub</li>
-                        <li>Flask</li>
-                        <li>Flutter</li>
-                        <li>SQLite</li>
-                        <li>REST APIs</li>
-                    </ul>
+
+                <h2>Experience</h2>
+                <div class="rows">
+                    <article><h3>Property management and construction</h3><p class="when">Family business, East Hampton, NY. Summers, 2024 to 2026</p><p>Framed, renovated and repaired homes while coordinating contractors and vendors across active job sites. Tracked materials, schedules, invoices and expenses, and prepared pricing estimates.</p></article>
+                    <article><h3>Finance and operations</h3><p class="when">Landscaping startup, East Hampton, NY. Summer 2025</p><p>Ran invoices, revenue and expense tracking, and client communication, and helped set prices.</p></article>
+                    <article><h3>Restaurant server and barista</h3><p class="when">East Hampton and Sag Harbor, NY. Part-time, 2022 to 2026</p><p>Served customers in high-volume settings and trained new staff.</p></article>
                 </div>
-                <div class="skill-card">
-                    <h3>Languages</h3>
-                    <ul>
-                        <li>English (Fluent)</li>
-                        <li>Spanish (Fluent)</li>
-                    </ul>
+
+                <h2>Education</h2>
+                <div class="rows">
+                    <article><h3>Muhlenberg College</h3><p class="when">B.S. in Computer Science, expected May 2027</p><p>Machine Learning, Operating Systems, Data Structures and Algorithms, Web Software Development, Software Engineering, Discrete Mathematics, Statistics. Dean's List, Fall 2024.</p></article>
+                    <article><h3>University of Massachusetts Lowell</h3><p class="when">2023 to 2024</p><p>Division I men's soccer. Dean's List, Spring 2024.</p></article>
                 </div>
+
+                <h2>Skills</h2>
+                <dl class="rows skills">
+                    <div><dt>Languages</dt><dd>Python, JavaScript, SQL, HTML and CSS. Working knowledge of C++, C and Dart.</dd></div>
+                    <div><dt>Backend</dt><dd>Node.js, Express, Flask, SQLite, REST API design</dd></div>
+                    <div><dt>Data</dt><dd>pandas, scikit-learn, machine learning, model validation</dd></div>
+                    <div><dt>Systems</dt><dd>Linux, scheduling, multithreading and concurrency</dd></div>
+                    <div><dt>Tools</dt><dd>Git, GitHub, Flutter, pygame</dd></div>
+                </dl>
             </div>
         </section>
 
-        <section class="section" id="experience">
-            <h2>Experience</h2>
-
-            <div class="experience-item">
-                <div>
-                    <h3>Property Management &amp; Construction Assistant <span class="edu-date">2024 &ndash; 2026</span></h3>
-                    <p class="edu-subtitle">Family Business, East Hampton, NY</p>
-                    <ul>
-                        <li>Supported residential property management, renovations, framing, and repairs, coordinating contractors and vendors across active job sites.</li>
-                        <li>Tracked materials, schedules, invoices, and expenses; prepared pricing estimates and handled client and vendor communication.</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="experience-item">
-                <div>
-                    <h3>Restaurant Server <span class="edu-date">Summer 2026</span></h3>
-                    <p class="edu-subtitle">Local Restaurant, East Hampton, NY</p>
-                    <ul>
-                        <li>Managed orders, payments, and guest needs in a fast-paced, high-volume environment.</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="experience-item">
-                <div>
-                    <h3>Barista <span class="edu-date">2022 &ndash; 2024</span></h3>
-                    <p class="edu-subtitle">Local Coffee Shop, East Hampton, NY</p>
-                    <ul>
-                        <li>Delivered customer service in a fast-paced environment.</li>
-                        <li>Handled transactions and balanced daily cash register.</li>
-                        <li>Maintained a clean, organized workspace and trained new staff.</li>
-                    </ul>
-                </div>
+        <section id="soccer" class="scene" data-shape="pitch" data-color="#0b6135">
+            <div class="text">
+                <h2>Number 12</h2>
+                <p class="lead">I play winger. NCAA men's soccer at Muhlenberg, and before that at UMass Lowell in Division I.</p>
+                <ul>
+                    <li>Started 9 of 18 games in 2026</li>
+                    <li>20+ hours a week in season, on top of a full computer science load</li>
+                    <li>Redshirt year in Division I, 2023 to 2024</li>
+                </ul>
             </div>
         </section>
 
-        <section class="section" id="leadership">
-            <h2>Leadership &amp; Honors</h2>
-            <div class="experience-item">
-                <div>
-                    <h3>NCAA Men's Soccer <span class="edu-date">2023 &ndash; Present</span></h3>
-                    <p class="edu-subtitle">Muhlenberg College &amp; UMass Lowell</p>
-                    <ul>
-                        <li>Varsity athlete, 20+ hrs/week in-season alongside full-time Computer Science coursework.</li>
-                    </ul>
-                </div>
+        <section id="contact" class="scene" data-shape="hi" data-color="#1746c8">
+            <div class="text">
+                <h2>Say hello</h2>
+                <p class="lead">I graduate in May 2027. If you are building something hard, I'd like to hear about it.</p>
+                <p class="mail"><a href="mailto:ericarmijos1@gmail.com">ericarmijos1@gmail.com</a><button type="button" id="copy">Copy</button></p>
+                <p class="acts"><a class="btn" href="assets/resume.pdf">Resume</a><a class="btn line" href="https://github.com/ericarmijos">GitHub</a><a class="btn line" href="https://linkedin.com/in/ericarmijos">LinkedIn</a></p>
             </div>
         </section>
     </main>
 
-    <footer class="site-footer">
-        <p>&copy; <span id="year"></span> Eric Armijos Calle. All rights reserved.</p>
-        <div class="footer-links">
-            <a href="https://github.com/ericarmijos" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a href="https://linkedin.com/in/ericarmijos" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a href="mailto:ericarmijos1@gmail.com">Email</a>
-            <a href="assets/resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
-        </div>
-    </footer>
-
+    <script type="module" src="main.js"></script>
 </body>
 </html>
