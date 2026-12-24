@@ -150,6 +150,7 @@ precision mediump float; varying vec3 tint;
 void main() { float d = length(gl_PointCoord - .5); float alpha = smoothstep(.5, .36, d); gl_FragColor = vec4(tint * alpha, alpha); }`;
 
 const gl = canvas.getContext("webgl", { antialias: false, premultipliedAlpha: true });
+const flat = gl ? null : canvas.getContext("2d");       // computers without WebGL get the same shapes, drawn more simply
 const mouse = { x: 9, y: 9, gx: 9, gy: 9, tx: 0, ty: 0, sx: 0, sy: 0 };
 let program, buffers = {}, uniforms = {}, shapes = {}, pair = "", now = 0, goal = 0, time = 0, last = 0;
 
@@ -165,7 +166,7 @@ const get = k => shapes[scenes[k].dataset.shape] ||= build[scenes[k].dataset.sha
 const u = (name, ...v) => gl[`uniform${v.length}f`](uniforms[name] ??= gl.getUniformLocation(program, name), ...v);
 
 function size() {
-    const ratio = Math.min(devicePixelRatio || 1, 2);
+    const ratio = gl ? Math.min(devicePixelRatio || 1, 2) : 1;
     canvas.width = innerWidth * ratio;
     canvas.height = innerHeight * ratio;
 }
@@ -196,11 +197,11 @@ function paint(stamp) {
     const mix = colors[k].map((v, i) => Math.round(v + (colors[k + 1][i] - v) * t * t * (3 - 2 * t)));
     document.documentElement.style.setProperty("--live", `rgb(${mix})`);
 
-    if (!gl || !N) return;
+    if (!N) return;
     const cover = paper.getBoundingClientRect();
     if (cover.top <= 0 && cover.bottom >= innerHeight) return;       // the white page hides the field
     if (!still) time += step;
-    if (pair !== `${k}`) {
+    if (gl && pair !== `${k}`) {
         const a = get(k), b = get(k + 1);
         upload("a", a.at, 3); upload("b", b.at, 3); upload("ca", a.tint, 3); upload("cb", b.tint, 3); upload("sa", a.size, 1); upload("sb", b.size, 1);
         pair = `${k}`;
@@ -208,9 +209,6 @@ function paint(stamp) {
     for (const [to, from] of [["x", "gx"], ["y", "gy"]]) mouse[to] += (mouse[from] - mouse[to]) * (1 - Math.exp(-step * 12));
     for (const [to, from] of [["sx", "tx"], ["sy", "ty"]]) mouse[to] += (mouse[from] - mouse[to]) * (1 - Math.exp(-step * 3.5));
 
-    gl.viewport(0, 0, canvas.width, canvas.height);
-    gl.clearColor(0, 0, 0, 0);
-    gl.clear(gl.COLOR_BUFFER_BIT);
     const wide = innerWidth / innerHeight, phone = small();
     const fit = phone ? Math.min(.46, wide * .84) : Math.min(.8, wide * .43);
     const angles = s => {
@@ -218,6 +216,10 @@ function paint(stamp) {
         return [Math.sin(y), Math.cos(y), Math.sin(x), Math.cos(x), Math.sin(time * s.roll), Math.cos(time * s.roll)];
     };
     const A = angles(get(k)), B = angles(get(k + 1));
+    if (flat) return paintFlat(get(k), get(k + 1), A, B, t, fit, phone);
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.clearColor(0, 0, 0, 0);
+    gl.clear(gl.COLOR_BUFFER_BIT);
     u("turnA", A[0], A[1]); u("tiltA", A[2], A[3]); u("turnB", B[0], B[1]); u("tiltB", B[2], B[3]); u("rollA", A[4], A[5]); u("rollB", B[4], B[5]);
     u("t", t); u("lift", still ? 0 : 1); u("ratio", wide);
     u("scale", fit / wide, fit);
@@ -227,6 +229,27 @@ function paint(stamp) {
     gl.drawArrays(gl.POINTS, 0, N);
 }
 
+// The vertex shader's math, done on the processor for every second point.
+function paintFlat(a, b, A, B, t, fit, phone) {
+    const w = canvas.width, h = canvas.height, unit = fit * h / 2, cx = w / 2 * (phone ? 1 : 1.47), cy = h / 2 * (phone ? .6 : 1.02), dot = h * fit * .0074 * 1.25;
+    const place = (s, i, v) => {
+        let x = s.at[i * 3] * v[5] - s.at[i * 3 + 1] * v[4], y = s.at[i * 3] * v[4] + s.at[i * 3 + 1] * v[5], z = s.at[i * 3 + 2];
+        [x, z] = [x * v[1] + z * v[0], z * v[1] - x * v[0]];
+        [y, z] = [y * v[3] - z * v[2], z * v[3] + y * v[2]];
+        return [x, y, z];
+    };
+    flat.clearRect(0, 0, w, h);
+    for (let i = 0; i < N; i += 2) {
+        let m = Math.min(1, Math.max(0, t * 1.55 - (i * .618 % 1) * .55));
+        m = m * m * (3 - 2 * m);
+        const p = m < 1 ? place(a, i, A) : null, q = m > 0 ? place(b, i, B) : null;
+        const x = p ? q ? p[0] + (q[0] - p[0]) * m : p[0] : q[0], y = p ? q ? p[1] + (q[1] - p[1]) * m : p[1] : q[1], z = p ? q ? p[2] + (q[2] - p[2]) * m : p[2] : q[2];
+        const deep = 1 / (1 - z * .28), s = m < .5 ? a : b, d = dot * s.size[i] * deep;
+        flat.fillStyle = `rgb(${s.tint[i * 3] * 255 | 0},${s.tint[i * 3 + 1] * 255 | 0},${s.tint[i * 3 + 2] * 255 | 0})`;
+        flat.fillRect(cx + x * unit * deep - d / 2, cy - y * unit * deep - d / 2, d, d);
+    }
+}
+
 async function start() {
     const raw = await (await fetch("assets/shapes.bin")).arrayBuffer();
     const [points, risks, days] = new Uint16Array(raw, 0, 3);
@@ -234,6 +257,10 @@ async function start() {
     const take = (Kind, count) => { const part = new Kind(raw, at, count); at += part.byteLength + part.byteLength % 2; return part; };
     file = { risks, days, face: take(Int16Array, points * 3), skin: take(Uint8Array, points * 3), map: take(Uint16Array, risks * 2), kind: take(Uint8Array, risks), work: take(Uint16Array, days * 2) };
     N = points;
+    size();
+    // Build the later shapes while the reader looks at the first one.
+    scenes.forEach((_, k) => setTimeout(() => get(k), 300 + k * 60));
+    if (!gl) return;
     program = gl.createProgram();
     for (const [kind, source] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]]) {
         const s = gl.createShader(kind);
@@ -248,9 +275,6 @@ async function start() {
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     const rnd = random(99);
     upload("r", Float32Array.from({ length: N }, rnd), 1);
-    size();
-    // Build the later shapes while the reader looks at the first one.
-    scenes.forEach((_, k) => setTimeout(() => get(k), 300 + k * 60));
 }
 
 /* Page behavior */
@@ -283,5 +307,5 @@ document.getElementById("copy").addEventListener("click", async event => {
 
 now = goal = progress();
 follow();
-if (gl) start().catch(console.error);
+start().catch(console.error);
 requestAnimationFrame(paint);

@@ -11,7 +11,7 @@ One field of 16,000 points, drawn with WebGL, takes a new shape for each project
 - **CarLog:** one outline for each of the app's 17 screens
 - **Operating system:** five programs taking turns on one processor
 
-Plain HTML, CSS and JavaScript. No framework, no build step, no tracking. It respects reduced-motion settings and works without WebGL.
+Plain HTML, CSS and JavaScript. No framework, no build step, no tracking. It respects reduced-motion settings and falls back to a simpler drawing on computers without WebGL.
 
 ## Files
 
