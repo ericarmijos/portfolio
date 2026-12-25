@@ -6,7 +6,7 @@ My portfolio: [**ericarmijos.github.io/portfolio**](https://ericarmijos.github.i
 
 One field of 16,000 points, drawn with WebGL, takes a new shape for each project as you scroll. The shapes come from the work itself:
 
-- **RiskWatch:** the real map of 4,309 risks from annual reports
+- **RiskWatch:** 16,000 of the 60,520 risks on the real map
 - **Factory forecast:** 1,197 real records, one team on one day, target against result
 - **CarLog:** one outline for each of the app's 17 screens
 - **Operating system:** five programs taking turns on one processor
