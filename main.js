@@ -251,7 +251,7 @@ function paintFlat(a, b, A, B, t, fit, phone) {
 }
 
 async function start() {
-    const raw = await (await fetch("assets/shapes.bin")).arrayBuffer();
+    const raw = await (await fetch("assets/shapes.bin?v=2")).arrayBuffer();
     const [points, risks, days] = new Uint16Array(raw, 0, 3);
     let at = 6;
     const take = (Kind, count) => { const part = new Kind(raw, at, count); at += part.byteLength + part.byteLength % 2; return part; };
