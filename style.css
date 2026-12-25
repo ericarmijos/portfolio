@@ -24,7 +24,7 @@ header .resume { border: 2px solid currentColor; border-radius: 99px; padding: 6
 
 .scene { position: relative; min-height: 118vh; scroll-margin-top: -9vh; display: flex; align-items: center; padding: 120px var(--side); }
 #top { min-height: 100vh; scroll-margin-top: 0; }
-.text { position: relative; width: min(560px, 100%); }
+.text { position: relative; width: min(560px, 50vw - var(--side)); }
 h1 { font: 860 clamp(54px, 8.1vw, 150px)/.86 var(--display); letter-spacing: -.045em; margin-left: -.05em; }
 h1 span { display: block; font-stretch: 150%; animation: widen 1.3s cubic-bezier(.16,.84,.24,1) both; }
 h1 span + span { animation-delay: .08s; }
